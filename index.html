@@ -573,7 +573,7 @@
           <span id="goalShortfallWrap" style="color:#b23b3b; font-weight:600;">● <span id="goalShortfallLabel">부족</span> <span id="goalShortfallLegend">-</span></span>
         </div>
       </div>
-      <div class="hint">계산식: 필요 자금 합계 − 이미 마련된 돈 합계 = 최종 모아야 할 돈. 달성률은 (현재 즉시 현금화 가능 자산 ÷ 최종 모아야 할 돈)으로 계산돼요.</div>
+      <div class="hint">계산식: 필요 자금 합계 − 이미 마련된 돈 합계 = 최종 모아야 할 돈. 달성률은 (이미 마련된 돈 + 현재 즉시 현금화 가능 자산) ÷ 필요 자금 합계로 계산돼요.</div>
     </div>
   </section>
   </div>
@@ -2435,7 +2435,8 @@ function render(){
     goalShortfallWrapEl.style.color = '#2f8f5b';
     document.getElementById('goalProgressBar').innerHTML = `<div class="ratio-seg" style="width:100%;background:var(--accent);"></div>`;
   } else {
-    const goalPctRaw = assetLiquid/goalRemaining*100;
+    const coveredTotal = goalDeductionTotal + assetLiquid;
+    const goalPctRaw = coveredTotal/goalCostTotal*100;
     const goalPct = Math.min(100, goalPctRaw);
     const goalPctLabel = goalPctRaw.toFixed(1);
     const goalRemainPctLabel = Math.max(0, 100-goalPctRaw).toFixed(1);
@@ -2448,7 +2449,7 @@ function render(){
     goalAchievedLabelEl.textContent = '달성';
     goalShortfallLabelEl.textContent = '부족';
     goalShortfallWrapEl.style.color = '#b23b3b';
-    document.getElementById('goalAchievedLegend').textContent = `${fmt(assetLiquid)}원 (${goalPctLabel}%)`;
+    document.getElementById('goalAchievedLegend').textContent = `${fmt(coveredTotal)}원 (${goalPctLabel}%)`;
     document.getElementById('goalShortfallLegend').textContent = `${fmt(goalShortfall)}원 (${goalRemainPctLabel}%)`;
     document.getElementById('goalProgressBar').innerHTML =
       `<div class="ratio-seg" style="width:${goalPct}%;background:var(--accent);"></div>` +
