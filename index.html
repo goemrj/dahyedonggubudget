@@ -1317,7 +1317,7 @@ function renderAssetColumn(owner, tbodyId, sourceAssets, readonly){
     const memoHtml = a.memo ? `<div style="font-size:11px;color:var(--sub);margin-top:2px;">${escHtmlAttr(a.memo)}</div>` : '';
     return `<tr><td>${a.name}${memoHtml}</td>
      <td class="num">${fmt(a.amount)}</td>
-     <td><span class="badge ${a.liquid?'liquid-yes':'liquid-no'}">${a.liquid?'가능':'불가'}</span></td>
+     <td><span title="${a.liquid?'현금화 가능':'현금화 불가'}" style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${a.liquid?'#3fae6a':'#e05252'};"></span></td>
      ${actionsHtml}</tr>`;
   }).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--sub);padding:14px 0;">등록된 자산이 없어요</td></tr>';
   return items.reduce((s,{a})=>s+Number(a.amount||0),0);
